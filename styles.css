@@ -400,3 +400,52 @@ footer{padding:96px 0 120px;border-top:1px solid var(--line);background:#050505}
 .canli:hover .bitti .parca{animation:al-zip2 .5s ease-in-out}}
 @keyframes al-zip{40%{transform:translateY(-12px)}}
 @keyframes al-zip2{40%{transform:translateY(-12px)}}
+
+/* Açık zeminli bölümler: demolar ve hizmetler */
+section.acik{background:var(--paper);color:var(--paper-ink);border-top-color:var(--paper-line);color-scheme:light}
+.acik .label{color:var(--vurgu-d)}
+.acik h2 em{color:var(--vurgu-d)}
+.acik .sub,.acik .services p{color:var(--paper-muted)}
+.acik :focus-visible{outline-color:var(--vurgu-d)}
+.acik .tabs button{border-color:var(--paper-line);background:#fff;color:var(--paper-ink)}
+.acik .tabs button:hover{border-color:var(--paper-ink)}
+.acik .tabs button[aria-selected=true]{background:var(--paper-ink);border-color:var(--paper-ink);color:#fff}
+.acik .demo{background:var(--paper-2);border-color:var(--paper-line)}
+.acik .panel{background:#fff;box-shadow:0 1px 0 var(--paper-line)}
+.acik .phone{color:var(--text)}
+.acik .tam-demo{border-color:var(--paper-line);background:#fff}
+.acik .btn.ghost{color:var(--paper-ink);border-color:var(--paper-line);background:#fff}
+.acik .btn.ghost:hover{border-color:var(--paper-ink)}
+.acik .services article{background:#fff;border-color:var(--paper-line)}
+.acik .services article:hover{border-color:var(--paper-ink)}
+.acik .services li{border-top-color:var(--paper-line)}
+.acik .num,.acik .more{color:var(--vurgu-d)}
+
+/* Hakkımda */
+.kim{display:flex;flex-direction:column;gap:24px;padding:32px;border:1px solid var(--line);border-radius:var(--r);background:var(--deck)}
+.kim-kart{display:flex;align-items:center;gap:18px}
+.kim-harf{display:grid;place-items:center;flex:none;width:76px;height:76px;border-radius:50%;background:var(--vurgu);color:var(--ink);font:400 34px/1 var(--font-display)}
+.kim-kart b{display:block;font:400 30px/1.1 var(--font-display)}
+.kim-kart div span{font-size:var(--fs-4);color:var(--muted)}
+.kim-liste{list-style:none}
+.kim-liste li{position:relative;padding:12px 0 12px 22px;border-top:1px solid var(--line);font-size:15px}
+.kim-liste li::before{content:"";position:absolute;left:2px;top:23px;width:10px;height:2px;background:var(--vurgu)}
+#hakkimda p+p{margin-top:16px;color:var(--muted)}
+.yanit-sozu{margin-top:20px;font-size:var(--fs-4);color:var(--muted)}
+.yanit-sozu b{color:var(--text)}
+.privacy a{color:inherit;text-underline-offset:3px}
+
+/* Alt sayfalar: KVKK, gizlilik, 404 */
+.sayfa{padding:72px 0 112px;border-top:0}
+.sayfa h1{font-size:var(--fs-2);margin-bottom:12px}
+.sayfa .tarih{color:var(--muted);font-size:var(--fs-4);margin-bottom:40px}
+.sayfa h2{font:600 20px/1.3 var(--font-body);letter-spacing:0;margin:40px 0 12px}
+.sayfa p,.sayfa li{color:#d6d2ca}
+.sayfa p+p{margin-top:12px}
+.sayfa ul{margin:12px 0 0 20px}
+.sayfa li+li{margin-top:6px}
+.sayfa a{color:var(--vurgu);text-underline-offset:3px}
+.sayfa .btn{color:var(--ink);margin-top:32px}
+@media(max-width:1100px){nav a:not(.btn){padding:0 9px}}
+.sayfa ul+p{margin-top:12px}
+.sayfa a[href^="tel"]{white-space:nowrap}
