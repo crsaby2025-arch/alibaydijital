@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WhatsApp Randevu Asistanı demosu | alibaydijital</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--g:#075e54;--g2:#128c7e;--bg:#ece5dd;--out:#d9fdd3;--in:#fff;--ink:#111b21;--mut:#667781;--acc:#25d366}
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0f1d1a;color:#fff;min-height:100vh}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 18px;display:grid;grid-template-columns:1fr 380px;gap:36px;align-items:center}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}.pitch{order:2}}
+.pitch h1{font-size:clamp(26px,4vw,40px);line-height:1.15;margin:10px 0 14px}
+.pitch h1 em{color:var(--acc);font-style:normal}
+.tag{display:inline-block;background:#163a33;color:#7ee8b0;padding:5px 12px;border-radius:99px;font-size:13px}
+.pitch p{color:#b7cfc8;line-height:1.6;margin-bottom:14px}
+.pitch ul{list-style:none;padding:0;display:grid;gap:10px;margin:18px 0}
+.pitch li{background:#14302a;border:1px solid #1f4a41;padding:12px 14px;border-radius:12px;font-size:15px;color:#d6ebe5}
+.pitch li b{color:#fff}
+.try{font-size:14px;color:#7ee8b0}
+.phone{width:100%;max-width:380px;margin:auto;background:#000;border-radius:38px;padding:10px;box-shadow:0 30px 70px #0008}
+.scr{background:var(--bg);border-radius:30px;overflow:hidden;height:640px;display:flex;flex-direction:column;color:var(--ink)}
+.top{background:var(--g);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px}
+.av{width:38px;height:38px;border-radius:50%;background:#fff;color:var(--g);display:grid;place-items:center;font-weight:700}
+.top b{display:block;font-size:15px}.top small{font-size:12px;opacity:.85}
+.msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:6px;background:var(--bg)}
+.m{max-width:82%;padding:7px 10px 6px;border-radius:10px;font-size:14.5px;line-height:1.4;white-space:pre-wrap;box-shadow:0 1px 1px #0002;animation:pop .2s ease}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.m.bot{background:var(--in);align-self:flex-start;border-top-left-radius:2px}
+.m.me{background:var(--out);align-self:flex-end;border-top-right-radius:2px}
+.m i{display:block;text-align:right;font-size:10.5px;color:var(--mut);font-style:normal;margin-top:2px}
+.typing{display:flex;gap:4px;padding:11px 12px}
+.typing span{width:7px;height:7px;border-radius:50%;background:#9aa;animation:b 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes b{50%{transform:translateY(-4px);opacity:.5}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:6px 10px;background:var(--bg)}
+.chips button{border:1px solid var(--g2);background:#fff;color:var(--g);padding:7px 12px;border-radius:99px;font-size:13.5px;cursor:pointer;font-family:inherit}
+.chips button:hover{background:#e7f6f3}
+.inp{display:flex;gap:8px;padding:8px 10px;background:#f0f2f5}
+.inp input{flex:1;border:0;border-radius:99px;padding:11px 14px;font-size:14.5px;font-family:inherit;outline:none}
+.inp button{border:0;background:var(--g2);color:#fff;width:42px;height:42px;border-radius:50%;font-size:18px;cursor:pointer}
+.note{font-size:12px;color:#8fb3aa;text-align:center;margin-top:12px}
+.back{display:inline-block;margin:6px 0 0 14px;color:#7ee8b0;font-size:14px}
+.cta{display:inline-block;margin-top:6px;background:var(--acc);color:#06281f;font-weight:700;padding:12px 20px;border-radius:12px;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="pitch">
+    <span class="tag">Canlı Demo · Örnek salon</span>
+    <h1>Telefon çalmasın, randevular <em>kendi kendine</em> dolsun.</h1>
+    <p>Müşteriniz WhatsApp'tan yazar. Asistan hizmetleri söyler, boş saati bulur, randevuyu kaydeder. Siz makas ya da fön tutarken.</p>
+    <ul>
+      <li><b>7/24 cevap.</b> Gece 01.00'de yazan müşteri de randevusunu alır.</li>
+      <li><b>Çifte rezervasyon yok.</b> Dolu saat müşteriye hiç gösterilmez.</li>
+      <li><b>İptal ve hatırlatma.</b> Boş kalan koltuk azalır.</li>
+    </ul>
+    <p class="try">Sağdaki sohbeti deneyin: butonlara basın ya da kendi cümlenizi yazın ("yarın saç kesimi" gibi).</p>
+    <a class="cta" href="https://wa.me/905436583489?text=Merhaba%2C%20WhatsApp%20randevu%20asistan%C4%B1%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">Kendi salonum için istiyorum</a>
+    <a class="back" href="../index.html#demolar">← Siteye dön</a>
+  </section>
+  <div>
+    <div class="phone"><div class="scr">
+      <div class="top"><div class="av">ÖS</div><div><b>Örnek Güzellik Salonu</b><small id="st">çevrimiçi</small></div></div>
+      <div class="msgs" id="msgs"></div>
+      <div class="chips" id="chips"></div>
+      <form class="inp" id="f"><input id="t" placeholder="Mesaj yazın" autocomplete="off"><button aria-label="Gönder">➤</button></form>
+    </div></div>
+    <p class="note">Bu bir demodur. Salon, fiyat ve saatler örnektir.</p>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const SV={"Saç Kesimi":[400,45],"Sakal Tıraşı":[200,20],"Saç + Sakal":[550,60],"Fön":[250,30]};
+const DAYS=["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
+let S,bookings;
+function reset(){S={step:"start",svc:null,day:null};}
+reset();bookings=[];
+function now(){return new Date().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"})}
+function add(txt,who){const d=document.createElement("div");d.className="m "+who;d.textContent=txt;const i=document.createElement("i");i.textContent=now()+(who=="me"?" ✓✓":"");d.appendChild(i);$("msgs").appendChild(d);$("msgs").scrollTop=1e9}
+function chips(a){const c=$("chips");c.innerHTML="";a.forEach(x=>{const b=document.createElement("button");b.textContent=x;b.onclick=()=>send(x);c.appendChild(b)})}
+function dayLabel(o){const d=new Date();d.setDate(d.getDate()+o);return (o==0?"Bugün":o==1?"Yarın":DAYS[d.getDay()])+" "+d.getDate()+"."+String(d.getMonth()+1).padStart(2,"0")}
+function slots(day){const h=[10,11,12,13,14,15,16,17,18];let seed=[...day].reduce((a,c)=>a+c.charCodeAt(0),0);
+  const taken=bookings.filter(b=>b.day==day).map(b=>b.time);
+  return h.filter((x,i)=>(seed+i*7)%3!=0).map(x=>x+":00").filter(t=>!taken.includes(t)).slice(0,5)}
+function menu(){chips(["Randevu al","Randevularım","Hizmetler ve fiyatlar"])}
+function bot(txt,ch){$("st").textContent="yazıyor...";const t=document.createElement("div");t.className="m bot typing";t.innerHTML="<span></span><span></span><span></span>";$("msgs").appendChild(t);$("msgs").scrollTop=1e9;
+  setTimeout(()=>{t.remove();add(txt,"bot");$("st").textContent="çevrimiçi";ch&&ch()},650)}
+function pickSvc(){S.step="svc";bot("Hangi hizmeti istersiniz?",()=>chips(Object.keys(SV)))}
+function pickDay(){S.step="day";bot(S.svc+" için hangi gün uygun?",()=>chips([0,1,2].map(dayLabel)))}
+function send(raw){const x=raw.trim();if(!x)return;add(x,"me");$("t").value="";$("chips").innerHTML="";const l=x.toLocaleLowerCase("tr");
+  if(/iptal/.test(l)){if(!bookings.length)return bot("İptal edilecek randevunuz yok.",menu);S.step="cancel";return bot("Hangisini iptal edelim?",()=>chips(bookings.map(b=>b.day+" "+b.time+" "+b.svc)))}
+  if(S.step=="cancel"){const i=bookings.findIndex(b=>x.includes(b.time)&&x.includes(b.day));if(i<0)return bot("Anlayamadım, listeden seçer misiniz?",()=>chips(bookings.map(b=>b.day+" "+b.time+" "+b.svc)));const b=bookings.splice(i,1)[0];S.step="start";return bot("Tamam, "+b.day+" "+b.time+" randevunuz iptal edildi. Tekrar beklerim 🙏",menu)}
+  if(/randevularım|randevularim|listele/.test(l)){S.step="start";return bot(bookings.length?"Randevularınız:\n"+bookings.map(b=>"• "+b.day+" "+b.time+" · "+b.svc).join("\n"):"Henüz randevunuz yok.",menu)}
+  if(/hizmet|fiyat|ücret|ucret/.test(l)){S.step="start";return bot(Object.entries(SV).map(([k,v])=>"• "+k+": "+v[0]+" TL ("+v[1]+" dk)").join("\n"),menu)}
+  const sv=Object.keys(SV).find(k=>l.includes(k.toLocaleLowerCase("tr")))||(/saç|sac|kesim/.test(l)?"Saç Kesimi":/sakal/.test(l)?"Sakal Tıraşı":/fön|fon/.test(l)?"Fön":null);
+  const dy=[0,1,2].map(dayLabel).find(d=>l.includes(d.split(" ")[0].toLocaleLowerCase("tr")))||(/bugün|bugun/.test(l)?dayLabel(0):/yarın|yarin/.test(l)?dayLabel(1):null);
+  if(/randevu|merhaba|selam/.test(l)&&!sv&&S.step=="start")return pickSvc();
+  if(sv&&S.step!="time"){S.svc=sv;if(dy){S.day=dy;return pickTime()}return pickDay()}
+  if(S.step=="svc")return bot("Listeden bir hizmet seçer misiniz?",()=>chips(Object.keys(SV)));
+  if(S.step=="day"){if(dy){S.day=dy;return pickTime()}return bot("Gün olarak bugün, yarın ya da bir sonraki günü seçebilirsiniz.",()=>chips([0,1,2].map(dayLabel)))}
+  if(S.step=="time"){const t=slots(S.day).find(s=>x.includes(s)||x.includes(s.replace(":00","")));if(!t)return bot("Bu saat dolu görünüyor. Şunlar boş:",()=>chips(slots(S.day)));
+    bookings.push({day:S.day,time:t,svc:S.svc});S.step="start";const p=SV[S.svc];return bot("✅ Randevunuz oluşturuldu\n\n"+S.svc+"\n"+S.day+" · "+t+"\n"+p[0]+" TL · "+p[1]+" dk\n\nBir gün önce size hatırlatma göndereceğim. İptal için “iptal” yazmanız yeterli.",menu)}
+  bot("Size şunlarda yardımcı olabilirim:",menu)}
+function pickTime(){S.step="time";const s=slots(S.day);bot(S.day+" için boş saatler:",()=>chips(s))}
+$("f").onsubmit=e=>{e.preventDefault();send($("t").value)};
+bot("Merhaba! Ben Örnek Güzellik Salonu'nun randevu asistanıyım 👋\nNasıl yardımcı olabilirim?",menu);
+</script>
+</body>
+</html>
