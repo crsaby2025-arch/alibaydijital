@@ -297,6 +297,8 @@ textarea{resize:vertical}
 form [aria-invalid=true]{border-color:var(--error)!important;box-shadow:0 0 0 1px var(--error)}
 form .btn{margin-top:16px;background:var(--vurgu-d);border-color:var(--vurgu-d);color:#fff}
 form .btn:hover{background:#8A3800;border-color:#8A3800}
+form .btn.ghost{margin-top:0;background:#fff;border-color:var(--vurgu-d);color:var(--vurgu-d)}
+form .btn.ghost:hover{background:var(--vurgu-bg)}
 .hata{font-size:var(--fs-4);color:var(--error);font-weight:600}
 .form-durum{font-size:var(--fs-4);color:var(--paper-ink);padding:12px 14px;border-radius:var(--rc);background:var(--vurgu-bg)}
 .form-durum:empty{padding:0}

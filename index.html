@@ -315,7 +315,7 @@
     <div>
       <p class="label">10 · İletişim</p>
       <h2>İşinizi bir <em>cümleyle</em> anlatın</h2>
-      <p>Formu doldurun, mesajınız bize ulaşsın. İsterseniz doğrudan arayın ya da e-posta gönderin.</p>
+      <p>Formu doldurun, WhatsApp ya da e-posta ile gönderin. İsterseniz doğrudan arayın ya da e-posta gönderin.</p>
       <ul class="channels">
         <li><span>Telefon</span><a href="tel:+905436583489">0543 658 34 89</a></li>
         <li><span>WhatsApp</span><a data-wa="Merhaba alibaydijital, sitenizden yazıyorum." href="https://wa.me/905436583489" target="_blank" rel="noopener">Hemen yazın <span aria-hidden="true">→</span></a></li>
@@ -328,8 +328,8 @@
       <label for="ad">Adınız</label>
       <input id="ad" name="ad" autocomplete="name" required aria-describedby="ad-hata">
       <p class="hata" id="ad-hata" hidden>Adınızı yazın.</p>
-      <label for="iletisim-bilgi">Telefon ya da e-postanız</label>
-      <input id="iletisim-bilgi" name="iletisim" required aria-describedby="iletisim-bilgi-hata">
+      <label for="iletisim-bilgi">Telefon ya da e-postanız (e-posta ile gönderecekseniz)</label>
+      <input id="iletisim-bilgi" name="iletisim" aria-describedby="iletisim-bilgi-hata">
       <p class="hata" id="iletisim-bilgi-hata" hidden>Size dönebilmemiz için telefon ya da e-posta yazın.</p>
       <input name="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
       <label for="isletme">İşletmeniz</label>
@@ -337,9 +337,10 @@
       <label for="not">Neyin düzelmesini istiyorsunuz?</label>
       <textarea id="not" name="not" rows="4" required aria-describedby="not-hata"></textarea>
       <p class="hata" id="not-hata" hidden>Neyin düzelmesini istediğinizi yazın.</p>
-      <button class="btn" type="submit">Gönder</button>
+      <button class="btn" type="submit" value="wa">WhatsApp'tan gönder</button>
+      <button class="btn ghost" type="submit" value="eposta">E-posta ile gönder</button>
       <p class="form-durum" id="form-durum" role="status"></p>
-      <p class="privacy">Yazdıklarınız e-posta olarak alibaydijital'e iletilir ve yalnızca talebinize dönüş için kullanılır. Gönderimde Resend hizmeti kullanılır. Ayrıntılar: <a href="/kvkk">KVKK aydınlatma metni</a>.</p>
+      <p class="privacy">WhatsApp'ı seçerseniz bu site yazdıklarınızı iletmez, hazır mesaj WhatsApp'ta açılır. E-posta'yı seçerseniz bilgiler Resend hizmetiyle alibaydijital'e gönderilir. Yalnızca talebinize dönüş için kullanılır. Ayrıntılar: <a href="/kvkk">KVKK aydınlatma metni</a>.</p>
     </form>
   </div>
 </section>

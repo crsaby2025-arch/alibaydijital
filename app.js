@@ -164,7 +164,7 @@ function checkFuel() {
   show("Akaryakıt istasyonu", `35 ABC 123 plakalı araca ${litre} litre mazot verilebilir.\nKilometre: ${km.toLocaleString("tr-TR")}`);
 }
 
-function open(name) {
+function demoAc(name) {
   current = name;
   const d = DEMOS[name];
   $("#demo-title").textContent = d.title;
@@ -188,7 +188,7 @@ const tabs = [...document.querySelectorAll("[role=tab]")];
 function selectTab(tab) {
   tabs.forEach((t) => { t.setAttribute("aria-selected", t === tab); t.tabIndex = t === tab ? 0 : -1; });
   $("#demo").setAttribute("aria-labelledby", tab.id);
-  open(tab.dataset.demo);
+  demoAc(tab.dataset.demo);
 }
 /* Seçili demo adrese yazılır; bağlantı gönderilince aynı demo açılır */
 const adresYaz = (tab) => { try { history.replaceState(null, "", `?demo=${tab.dataset.demo}#demolar`); } catch { /* adres değişmese de demo çalışır */ } };
@@ -207,11 +207,13 @@ const istenen = tabs.find((t) => t.dataset.demo === new URLSearchParams(location
 if (istenen) {
   selectTab(istenen);
   if (!location.hash || location.hash === "#demolar") $("#demolar").scrollIntoView();
-} else open("guzellik");
+} else demoAc("guzellik");
 
-/* İletişim formu: mesajı e-posta olarak gönderir */
-const form = $("#form"), durum = $("#form-durum"), formBtn = form.querySelector("button[type=submit]");
-const zorunlu = [$("#ad"), $("#iletisim-bilgi"), $("#not")];
+/* İletişim formu: ziyaretçi WhatsApp ya da e-posta yolunu seçer */
+const form = $("#form"), durum = $("#form-durum");
+const dugmeler = form.querySelectorAll("button[type=submit]"), epostaBtn = form.querySelector("button[value=eposta]");
+const iletisimAlani = $("#iletisim-bilgi");
+const alanlar = [$("#ad"), iletisimAlani, $("#not")];
 form.noValidate = true;
 
 function kontrol(alan) {
@@ -220,35 +222,58 @@ function kontrol(alan) {
   $(`#${alan.id}-hata`).hidden = !bos;
   return !bos;
 }
-zorunlu.forEach((alan) => alan.addEventListener("input", () => {
+alanlar.forEach((alan) => alan.addEventListener("input", () => {
   if (alan.getAttribute("aria-invalid") === "true") kontrol(alan);
 }));
 
+const waAdresi = (v) => {
+  const isletme = v.isletme.trim();
+  return waLink(`Merhaba, ben ${v.ad.trim()}.${isletme ? "\nİşletmem: " + isletme : ""}\n${v.not.trim()}`);
+};
+const yedekBaglanti = (baslik, url) => {
+  durum.classList.add("kotu");
+  durum.innerHTML = `${baslik}<br><a href="${url}" target="_blank" rel="noopener">WhatsApp'tan gönder</a><a href="tel:+905436583489">0543 658 34 89</a>`;
+};
+
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
+  const eposta = e.submitter?.value === "eposta";
   durum.className = "form-durum";
   durum.textContent = "";
-  const hatali = zorunlu.filter((alan) => !kontrol(alan));
+  /* Telefon/e-posta yalnızca e-posta yolunda zorunlu: WhatsApp'ta numara zaten görünür */
+  if (!eposta) {
+    iletisimAlani.removeAttribute("aria-invalid");
+    $("#iletisim-bilgi-hata").hidden = true;
+  }
+  const hatali = alanlar.filter((alan) => (eposta || alan !== iletisimAlani) && !kontrol(alan));
   if (hatali.length) { hatali[0].focus(); return; }
   const veri = Object.fromEntries(new FormData(form));
-  formBtn.disabled = true;
-  formBtn.setAttribute("aria-busy", "true");
-  formBtn.textContent = "Gönderiliyor…";
+
+  if (!eposta) {
+    const url = waAdresi(veri);
+    /* "noopener" parametresi verilirse sonuç hep null döner, engellenme anlaşılamaz */
+    const pencere = window.open(url, "_blank");
+    if (!pencere) { yedekBaglanti("WhatsApp açılamadı.", url); return; }
+    pencere.opener = null;
+    durum.textContent = "WhatsApp açıldı. Mesajı kontrol edip gönder tuşuna basın.";
+    return;
+  }
+
+  dugmeler.forEach((d) => (d.disabled = true));
+  epostaBtn.setAttribute("aria-busy", "true");
+  epostaBtn.textContent = "Gönderiliyor…";
   try {
     const r = await fetch("/api/iletisim", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(veri) });
     if (!r.ok) throw new Error(r.status);
     form.reset();
     durum.textContent = "Mesajınız ulaştı. Size dönüş yapacağız.";
   } catch {
-    /* E-posta gitmezse yazılan kaybolmasın: WhatsApp'ta hazır mesaj sun */
-    const isletme = veri.isletme.trim();
-    const url = waLink(`Merhaba, ben ${veri.ad.trim()}.${isletme ? "\nİşletmem: " + isletme : ""}\n${veri.not.trim()}`);
-    durum.classList.add("kotu");
-    durum.innerHTML = `Mesaj gönderilemedi.<br><a href="${url}" target="_blank" rel="noopener">WhatsApp'tan gönder</a><a href="tel:+905436583489">0543 658 34 89</a>`;
+    /* E-posta gitmezse yazılan kaybolmasın */
+    yedekBaglanti("E-posta gönderilemedi.", waAdresi(veri));
   }
-  formBtn.disabled = false;
-  formBtn.removeAttribute("aria-busy");
-  formBtn.textContent = "Gönder";
+  dugmeler.forEach((d) => (d.disabled = false));
+  epostaBtn.removeAttribute("aria-busy");
+  epostaBtn.textContent = "E-posta ile gönder";
 });
 
 /* Karşılaştırma: tablo ekran okuyucuya kalır, gözle görülen kaydırıcı olur */
