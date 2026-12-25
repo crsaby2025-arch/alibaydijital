@@ -209,9 +209,9 @@ if (istenen) {
   if (!location.hash || location.hash === "#demolar") $("#demolar").scrollIntoView();
 } else open("guzellik");
 
-/* İletişim formu: mesajı WhatsApp'ta hazır açar */
+/* İletişim formu: mesajı e-posta olarak gönderir */
 const form = $("#form"), durum = $("#form-durum"), formBtn = form.querySelector("button[type=submit]");
-const zorunlu = [$("#ad"), $("#not")];
+const zorunlu = [$("#ad"), $("#iletisim-bilgi"), $("#not")];
 form.noValidate = true;
 
 function kontrol(alan) {
@@ -224,32 +224,31 @@ zorunlu.forEach((alan) => alan.addEventListener("input", () => {
   if (alan.getAttribute("aria-invalid") === "true") kontrol(alan);
 }));
 
-form.addEventListener("submit", (e) => {
+form.addEventListener("submit", async (e) => {
   e.preventDefault();
   durum.className = "form-durum";
   durum.textContent = "";
   const hatali = zorunlu.filter((alan) => !kontrol(alan));
   if (hatali.length) { hatali[0].focus(); return; }
-  const f = new FormData(form);
-  const isletme = f.get("isletme").trim();
-  const url = waLink(`Merhaba, ben ${f.get("ad").trim()}.${isletme ? "\nİşletmem: " + isletme : ""}\n${f.get("not").trim()}`);
-  /* "noopener" parametresi verilirse sonuç hep null döner, engellenme anlaşılamaz */
-  const pencere = window.open(url, "_blank");
-  if (!pencere) {
-    durum.classList.add("kotu");
-    durum.innerHTML = `WhatsApp açılamadı.<br><a href="${url}" target="_blank" rel="noopener">WhatsApp'ta aç</a><a href="tel:+905436583489">0543 658 34 89</a>`;
-    return;
-  }
-  pencere.opener = null;
+  const veri = Object.fromEntries(new FormData(form));
   formBtn.disabled = true;
   formBtn.setAttribute("aria-busy", "true");
-  formBtn.textContent = "WhatsApp açılıyor…";
-  setTimeout(() => {
-    formBtn.disabled = false;
-    formBtn.removeAttribute("aria-busy");
-    formBtn.textContent = "WhatsApp'ta aç";
-    durum.textContent = "WhatsApp açıldı. Mesajı kontrol edip gönder tuşuna basın.";
-  }, 600);
+  formBtn.textContent = "Gönderiliyor…";
+  try {
+    const r = await fetch("/api/iletisim", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(veri) });
+    if (!r.ok) throw new Error(r.status);
+    form.reset();
+    durum.textContent = "Mesajınız ulaştı. Size dönüş yapacağız.";
+  } catch {
+    /* E-posta gitmezse yazılan kaybolmasın: WhatsApp'ta hazır mesaj sun */
+    const isletme = veri.isletme.trim();
+    const url = waLink(`Merhaba, ben ${veri.ad.trim()}.${isletme ? "\nİşletmem: " + isletme : ""}\n${veri.not.trim()}`);
+    durum.classList.add("kotu");
+    durum.innerHTML = `Mesaj gönderilemedi.<br><a href="${url}" target="_blank" rel="noopener">WhatsApp'tan gönder</a><a href="tel:+905436583489">0543 658 34 89</a>`;
+  }
+  formBtn.disabled = false;
+  formBtn.removeAttribute("aria-busy");
+  formBtn.textContent = "Gönder";
 });
 
 /* Karşılaştırma: tablo ekran okuyucuya kalır, gözle görülen kaydırıcı olur */
